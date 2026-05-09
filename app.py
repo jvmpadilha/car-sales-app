@@ -4,18 +4,45 @@ import streamlit as st
 
 car_data = pd.read_csv('vehicles.csv')
 
-st.header('Anúncios de Venda de Carros nos EUA')
+# Cabeçalho principal
+st.title('Anúncios de Venda de Carros nos EUA')
+
+# Introdução
+st.write("""
+Este aplicativo permite explorar um conjunto de dados com mais de 50.000 anúncios 
+de venda de carros usados nos Estados Unidos. Use os botões abaixo para visualizar 
+gráficos interativos sobre os dados.
+""")
+
+st.divider()
+
+# Seção do histograma
+st.header('Distribuição da Quilometragem')
+st.write("""
+O gráfico abaixo mostra quantos carros existem em cada faixa de quilometragem. 
+Quanto mais alta a barra, mais carros anunciados com aquela quilometragem.
+""")
 
 hist_button = st.button('Criar histograma')
-
 if hist_button:
-    st.write('Criando um histograma para a coluna odometer')
-    fig = px.histogram(car_data, x='odometer')
+    fig = px.histogram(car_data, x='odometer',
+                       labels={'odometer': 'Quilometragem', 'count': 'Quantidade de carros'},
+                       title='Distribuição da Quilometragem dos Carros')
     st.plotly_chart(fig, use_container_width=True)
 
-scatter_button = st.button('Criar gráfico de dispersão')
+st.divider()
 
+# Seção do gráfico de dispersão
+st.header('Relação entre Quilometragem e Preço')
+st.write("""
+O gráfico abaixo mostra a relação entre a quilometragem e o preço de cada carro. 
+Cada ponto representa um anúncio. É possível observar que carros com maior 
+quilometragem tendem a ter preços mais baixos.
+""")
+
+scatter_button = st.button('Criar gráfico de dispersão')
 if scatter_button:
-    st.write('Criando um gráfico de dispersão entre odometer e price')
-    fig = px.scatter(car_data, x='odometer', y='price')
+    fig = px.scatter(car_data, x='odometer', y='price',
+                     labels={'odometer': 'Quilometragem', 'price': 'Preço (USD)'},
+                     title='Quilometragem vs Preço')
     st.plotly_chart(fig, use_container_width=True)
