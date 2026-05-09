@@ -1,1 +1,8 @@
-# car-sales-app
+
+## Car Sales App
+
+Web application for exploring used car sales data in the USA.
+
+### Features
+- Histogram of car mileage distribution
+- Scatter plot of mileage vs price
