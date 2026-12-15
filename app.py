@@ -19,6 +19,25 @@ This application allows users to explore used car listings
 in the United States through interactive data visualizations.
 """)
 
+
+# Key performance indicators
+col1, col2, col3 = st.columns(3)
+
+col1.metric(
+    'Total Listings',
+    f'{len(car_data):,}'
+)
+
+col2.metric(
+    'Median Price',
+    f'${car_data["price"].median():,.0f}'
+)
+
+col3.metric(
+    'Median Mileage',
+    f'{car_data["odometer"].median():,.0f}'
+)
+
 st.divider()
 
 # Histogram section
