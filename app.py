@@ -23,7 +23,7 @@ O gráfico abaixo mostra quantos carros existem em cada faixa de quilometragem.
 Quanto mais alta a barra, mais carros anunciados com aquela quilometragem.
 """)
 
-hist_button = st.button('Criar histograma')
+hist_button = st.checkbox('Criar histograma')
 if hist_button:
     fig = px.histogram(car_data, x='odometer',
                        labels={'odometer': 'Quilometragem', 'count': 'Quantidade de carros'},
@@ -40,7 +40,7 @@ Cada ponto representa um anúncio. É possível observar que carros com maior
 quilometragem tendem a ter preços mais baixos.
 """)
 
-scatter_button = st.button('Criar gráfico de dispersão')
+scatter_button = st.checkbox('Criar gráfico de dispersão')
 if scatter_button:
     fig = px.scatter(car_data, x='odometer', y='price',
                      labels={'odometer': 'Quilometragem', 'price': 'Preço (USD)'},
