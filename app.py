@@ -2,7 +2,11 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-car_data = pd.read_csv('vehicles.csv')
+@st.cache_data
+def load_data():
+    return pd.read_csv('vehicles.csv')
+
+car_data = load_data()
 
 # Cabeçalho principal
 st.title('Anúncios de Venda de Carros nos EUA')
