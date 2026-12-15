@@ -1,52 +1,63 @@
+
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+# Load and cache the dataset
 @st.cache_data
 def load_data():
     return pd.read_csv('vehicles.csv')
 
 car_data = load_data()
 
-# Cabeçalho principal
-st.title('Anúncios de Venda de Carros nos EUA')
+# Main header
+st.title('US Used Car Sales Dashboard')
 
-# Introdução
+# Introduction
 st.write("""
-Este aplicativo permite explorar um conjunto de dados com mais de 50.000 anúncios 
-de venda de carros usados nos Estados Unidos. Use os botões abaixo para visualizar 
-gráficos interativos sobre os dados.
+This application allows users to explore used car listings
+in the United States through interactive data visualizations.
 """)
 
 st.divider()
 
-# Seção do histograma
-st.header('Distribuição da Quilometragem')
+# Histogram section
+st.header('Mileage Distribution')
 st.write("""
-O gráfico abaixo mostra quantos carros existem em cada faixa de quilometragem. 
-Quanto mais alta a barra, mais carros anunciados com aquela quilometragem.
+Explore the distribution of vehicle mileage across used car
+listings. Each bar represents the number of listings within
+a specific mileage range.
 """)
 
-hist_button = st.checkbox('Criar histograma')
-if hist_button:
-    fig = px.histogram(car_data, x='odometer',
-                       labels={'odometer': 'Quilometragem', 'count': 'Quantidade de carros'},
-                       title='Distribuição da Quilometragem dos Carros')
+hist_checkbox = st.checkbox('Show histogram')
+
+if hist_checkbox:
+    fig = px.histogram(
+        car_data,
+        x='odometer',
+        labels={'odometer': 'Mileage'},
+        title='Vehicle Mileage Distribution'
+    )
+    fig.update_yaxes(title_text='Number of Listings')
     st.plotly_chart(fig, use_container_width=True)
 
 st.divider()
 
-# Seção do gráfico de dispersão
-st.header('Relação entre Quilometragem e Preço')
+# Scatter plot section
+st.header('Mileage vs. Price')
 st.write("""
-O gráfico abaixo mostra a relação entre a quilometragem e o preço de cada carro. 
-Cada ponto representa um anúncio. É possível observar que carros com maior 
-quilometragem tendem a ter preços mais baixos.
+Explore the relationship between vehicle mileage and asking
+price. Each point represents an individual car listing.
 """)
 
-scatter_button = st.checkbox('Criar gráfico de dispersão')
-if scatter_button:
-    fig = px.scatter(car_data, x='odometer', y='price',
-                     labels={'odometer': 'Quilometragem', 'price': 'Preço (USD)'},
-                     title='Quilometragem vs Preço')
+scatter_checkbox = st.checkbox('Show scatter plot')
+
+if scatter_checkbox:
+    fig = px.scatter(
+        car_data,
+        x='odometer',
+        y='price',
+        labels={'odometer': 'Mileage', 'price': 'Price (USD)'},
+        title='Mileage vs. Price'
+    )
     st.plotly_chart(fig, use_container_width=True)
